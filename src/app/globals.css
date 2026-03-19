@@ -1,8 +1,15 @@
 @import "tailwindcss";
 
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 :root {
-  --background: #ffffff;
+  --background: #FFF8E7; /* Cream */
   --foreground: #171717;
+  --rankdnav: #FF7A00; /* Orange for navbar */
+  --rankdnav-dark: #cc6200;
+  --cream: #FFF8E7;
 }
 
 @theme inline {
@@ -10,17 +17,34 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --color-rankdnav: var(--rankdnav);
+  --color-rankdnav-dark: var(--rankdnav-dark);
+  --color-cream: var(--cream);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
+    --cream: #23211a;
   }
 }
 
 body {
-  background: var(--background);
+  background: var(--cream);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+.bg-cream {
+  background-color: var(--cream);
+}
+.bg-rankdnav {
+  background-color: var(--rankdnav);
+}
+.bg-rankdnav-dark {
+  background-color: var(--rankdnav-dark);
+}
+.text-rankdnav {
+  color: var(--rankdnav);
 }
