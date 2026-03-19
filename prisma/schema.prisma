@@ -1,0 +1,131 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id        String   @id @default(cuid())
+  username  String   @unique
+  email     String   @unique
+  image     String?
+  provider  String?  // for OAuth provider (e.g., google, github)
+  providerId String? // for OAuth provider user id
+  createdAt DateTime @default(now())
+
+  lists     List[]
+  likes     Like[]
+  comments  Comment[]
+  bookmarks Bookmark[]
+  favorites Favorite[]
+}
+
+model List {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  coverImage  String?
+  isPublic    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  userId String
+  user   User @relation(fields: [userId], references: [id])
+
+  items     ListItem[]
+  likes     Like[]
+  comments  Comment[]
+  tags      ListTag[]
+  bookmarks Bookmark[]
+  favorites Favorite[]
+
+  @@index([userId])
+}
+
+model ListItem {
+  id        String   @id @default(cuid())
+  name      String
+  image     String?
+  note      String?
+
+  position  Int // ranking order
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  listId String
+  list   List @relation(fields: [listId], references: [id], onDelete: Cascade)
+
+  @@index([listId])
+  @@unique([listId, position]) // ensures no duplicate ranks
+}
+
+model Like {
+  id     String @id @default(cuid())
+
+  userId String
+  listId String
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  list List @relation(fields: [listId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, listId]) // one like per user
+}
+
+model Comment {
+  id        String   @id @default(cuid())
+  content   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  userId String
+  listId String
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  list List @relation(fields: [listId], references: [id], onDelete: Cascade)
+
+  @@index([listId])
+}
+
+// Bookmarks: users can bookmark lists
+model Bookmark {
+  id     String @id @default(cuid())
+  userId String
+  listId String
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  list List @relation(fields: [listId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, listId]) // one bookmark per user per list
+}
+
+// Favorites: users can favorite lists (separate from like)
+model Favorite {
+  id     String @id @default(cuid())
+  userId String
+  listId String
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  list List @relation(fields: [listId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, listId]) // one favorite per user per list
+}
+
+model Tag {
+  id    String @id @default(cuid())
+  name  String @unique
+
+  lists ListTag[]
+}
+
+model ListTag {
+  listId String
+  tagId  String
+
+  list List @relation(fields: [listId], references: [id], onDelete: Cascade)
+  tag  Tag  @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([listId, tagId])
+}
