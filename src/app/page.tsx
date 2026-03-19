@@ -25,24 +25,7 @@ const Landing = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-stone-50">
-      {/* Navigation */}
-      <nav className="fixed top-0 left-0 right-0 z-50 glass border-b-2 border-stone-950">
-        <div className="container mx-auto px-4 md:px-8 max-w-6xl">
-          <div className="flex items-center justify-between h-16">
-            <div className="flex items-center gap-2">
-              <div className="w-10 h-10 bg-orange-500 rounded-lg border-2 border-stone-950 shadow-hard-sm flex items-center justify-center">
-                <ListOrdered className="w-5 h-5 text-white" />
-              </div>
-              <span className="font-heading text-xl font-bold text-stone-950">Rankd</span>
-            </div>
-            <div className="flex items-center gap-3">
-             
-            </div>
-          </div>
-        </div>
-      </nav>
-
+    <>
       {/* Hero Section */}
       <section className="pt-32 pb-20 px-4">
         <div className="container mx-auto max-w-6xl">
@@ -82,7 +65,7 @@ const Landing = () => {
       </section>
 
       {/* Features Section */}
-      <section className="py-20 bg-white border-y-2 border-stone-950">
+      <section className="py-20 border-y-2 border-stone-950">
         <div className="container mx-auto px-4 md:px-8 max-w-6xl">
           <div className="text-center mb-16">
             <h2 className="font-heading text-3xl md:text-4xl font-bold text-stone-950 mb-4">
@@ -127,23 +110,7 @@ const Landing = () => {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="py-8 bg-stone-950 text-stone-400">
-        <div className="container mx-auto px-4 md:px-8 max-w-6xl">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 bg-orange-500 rounded-lg flex items-center justify-center">
-                <ListOrdered className="w-4 h-4 text-white" />
-              </div>
-              <span className="font-heading text-lg font-bold text-white">Rankd</span>
-            </div>
-            <p className="text-sm">
-              © {new Date().getFullYear()} Rankd. All rights reserved.
-            </p>
-          </div>
-        </div>
-      </footer>
-    </div>
+    </>
   );
 };
 
