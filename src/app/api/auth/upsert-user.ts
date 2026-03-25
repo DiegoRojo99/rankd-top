@@ -9,6 +9,7 @@ export async function POST(req: NextRequest) {
   try {
     const decoded = await adminAuth.verifyIdToken(idToken);
     const { uid, email, name, picture, firebase } = decoded;
+    if (!email) return NextResponse.json({ error: 'Email not found in token' }, { status: 400 });
     const provider = firebase?.sign_in_provider || null;
 
     const user = await prisma.user.upsert({
