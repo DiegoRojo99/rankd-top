@@ -17,9 +17,11 @@ export const metadata: Metadata = {
   description: "Create, share, and customize ranked lists for anything you care about.",
 };
 
+
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { UserProvider } from "@/context/UserContext";
+
 
 export default function RootLayout({
   children,
@@ -37,7 +39,7 @@ export default function RootLayout({
           <Navigation />
 
           {/* Main Content */}
-          <main className="flex-1 pt-16">{children}</main>
+          <main className="flex-1 mt-20">{children}</main>
 
           {/* Footer */}
           <Footer />
