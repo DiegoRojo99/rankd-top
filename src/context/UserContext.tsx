@@ -10,7 +10,7 @@ export type User = {
   username: string;
   image?: string;
   provider?: string;
-  providerId?: string;
+  firebaseUid?: string;
 };
 
 const UserContext = createContext<{ user: User | null, loading: boolean }>({ user: null, loading: true });
@@ -38,7 +38,7 @@ export const UserProvider = ({ children }: { children: React.ReactNode }) => {
           username: firebaseUser.displayName || firebaseUser.email!,
           image: firebaseUser.photoURL || undefined,
           provider: firebaseUser.providerData[0]?.providerId,
-          providerId: firebaseUser.uid,
+          firebaseUid: firebaseUser.uid,
         });
       } 
       else setUser(null);
