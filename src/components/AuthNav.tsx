@@ -3,7 +3,7 @@
 import { useUser } from "@/context/UserContext";
 import { signOut } from "firebase/auth";
 import { auth } from "@/lib/firebaseClient";
-import { Plus, User } from "lucide-react";
+import { Plus, User, Search } from "lucide-react";
 import Link from "next/link";
 
 export function AuthNav() {
@@ -19,17 +19,33 @@ export function AuthNav() {
 
   if (!user) {
     return (
-      <Link 
-        href="/login" 
-        className="btn-brutal bg-orange-500 text-white"
-      >
-        Login
-      </Link>
+      <div className="flex items-center gap-3">
+        <Link 
+          href="/browse"
+          className="text-stone-600 hover:text-stone-950 transition-colors md:hidden"
+        >
+          <Search className="w-5 h-5" />
+        </Link>
+        <Link 
+          href="/login" 
+          className="btn-brutal bg-orange-500 text-white"
+        >
+          Login
+        </Link>
+      </div>
     );
   }
 
   return (
     <div className="flex items-center gap-3">
+      {/* Browse Lists (mobile) */}
+      <Link 
+        href="/browse"
+        className="text-stone-600 hover:text-stone-950 transition-colors md:hidden"
+      >
+        <Search className="w-5 h-5" />
+      </Link>
+
       {/* My Lists Link */}
       <Link 
         href="/my-lists"

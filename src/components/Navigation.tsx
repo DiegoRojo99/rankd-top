@@ -1,6 +1,6 @@
 'use client';
 
-import { ListOrdered } from "lucide-react";
+import { ListOrdered, Search } from "lucide-react";
 import Link from "next/link";
 import { AuthNav } from "./AuthNav";
 
@@ -15,6 +15,17 @@ export function Navigation() {
             </div>
             <span className="font-heading text-xl font-bold text-stone-950">Rankd</span>
           </Link>
+          
+          <div className="hidden md:flex items-center gap-6">
+            <Link 
+              href="/browse" 
+              className="flex items-center gap-1 text-stone-600 hover:text-stone-950 transition-colors"
+            >
+              <Search className="w-4 h-4" />
+              Browse Lists
+            </Link>
+          </div>
+          
           <div className="flex items-center gap-3">
             <AuthNav />
           </div>

@@ -6,6 +6,7 @@ import { useUser } from '@/context/UserContext';
 import { Calendar, Heart, MessageCircle, Eye, EyeOff, Plus } from 'lucide-react';
 import AddItemForm from '@/components/AddItemForm';
 import DraggableListItem from '@/components/DraggableListItem';
+import Tag from '@/components/Tag';
 
 type ListData = {
   id: string;
@@ -25,6 +26,13 @@ type ListData = {
     image?: string;
     note?: string;
     position: number;
+  }[];
+  tags: {
+    tag: {
+      id: string;
+      name: string;
+      color: string;
+    };
   }[];
   _count: {
     likes: number;
@@ -232,6 +240,20 @@ export default function ListDetailPage() {
               </h1>
               {listData.description && (
                 <p className="text-stone-600 mb-4">{listData.description}</p>
+              )}
+              
+              {/* Tags */}
+              {listData.tags && listData.tags.length > 0 && (
+                <div className="flex flex-wrap gap-2 mb-4">
+                  {listData.tags.map(({ tag }) => (
+                    <Tag
+                      key={tag.id}
+                      name={tag.name}
+                      color={tag.color}
+                      size="md"
+                    />
+                  ))}
+                </div>
               )}
             </div>
           </div>

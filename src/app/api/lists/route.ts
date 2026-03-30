@@ -5,7 +5,7 @@ import { adminAuth } from '@/lib/firebaseAdmin';
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const { title, description, isPublic = true, idToken } = body;
+    const { title, description, isPublic = true, tags = [], idToken } = body;
 
     if (!title || !idToken) {
       return NextResponse.json(
@@ -37,28 +37,72 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Create the list
-    const newList = await prisma.list.create({
-      data: {
-        title,
-        description,
-        isPublic,
-        userId: user.id,
-      },
-      include: {
-        user: {
-          select: {
-            username: true,
-            image: true,
-          }
+    // Create the list with tags in a transaction
+    const newList = await prisma.$transaction(async (tx) => {
+      // Create the list first
+      const list = await tx.list.create({
+        data: {
+          title,
+          description,
+          isPublic,
+          userId: user.id,
         },
-        _count: {
-          select: {
-            items: true,
-            likes: true,
+      });
+
+      // Process tags if provided
+      if (tags && Array.isArray(tags) && tags.length > 0) {
+        for (const tagName of tags) {
+          if (typeof tagName === 'string' && tagName.trim()) {
+            const cleanTagName = tagName.trim().toLowerCase();
+            
+            // Find or create the tag
+            let tag = await tx.tag.findUnique({
+              where: { name: cleanTagName }
+            });
+            
+            if (!tag) {
+              tag = await tx.tag.create({
+                data: {
+                  name: cleanTagName,
+                  color: '#6B7280' // Default color
+                }
+              });
+            }
+            
+            // Create the list-tag relationship
+            await tx.listTag.create({
+              data: {
+                listId: list.id,
+                tagId: tag.id
+              }
+            });
           }
         }
       }
+
+      // Return the list with all relationships
+      return tx.list.findUnique({
+        where: { id: list.id },
+        include: {
+          user: {
+            select: {
+              username: true,
+              image: true,
+            }
+          },
+          tags: {
+            include: {
+              tag: true
+            }
+          },
+          _count: {
+            select: {
+              items: true,
+              likes: true,
+            }
+          }
+        }
+      });
     });
 
     return NextResponse.json(newList, { status: 201 });
@@ -76,6 +120,7 @@ export async function GET(request: NextRequest) {
     const { searchParams } = new URL(request.url);
     const firebaseUid = searchParams.get('userId'); // This is actually the Firebase UID from frontend
     const isPublic = searchParams.get('public');
+    const tagFilter = searchParams.get('tag');
 
     let whereClause: any = {};
     
@@ -99,6 +144,20 @@ export async function GET(request: NextRequest) {
       whereClause.isPublic = true;
     }
 
+    // Add tag filtering
+    if (tagFilter) {
+      whereClause.tags = {
+        some: {
+          tag: {
+            name: {
+              equals: tagFilter,
+              mode: 'insensitive',
+            },
+          },
+        },
+      };
+    }
+
     const lists = await prisma.list.findMany({
       where: whereClause,
       include: {
@@ -106,6 +165,11 @@ export async function GET(request: NextRequest) {
           select: {
             username: true,
             image: true,
+          }
+        },
+        tags: {
+          include: {
+            tag: true
           }
         },
         _count: {

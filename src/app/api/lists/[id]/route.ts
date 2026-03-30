@@ -19,6 +19,11 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
             position: 'asc'
           }
         },
+        tags: {
+          include: {
+            tag: true
+          }
+        },
         _count: {
           select: {
             likes: true,

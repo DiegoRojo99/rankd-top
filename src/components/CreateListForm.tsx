@@ -5,6 +5,7 @@ import { useUser } from '@/context/UserContext';
 import { getIdToken } from 'firebase/auth';
 import { auth } from '@/lib/firebaseClient';
 import { useRouter } from 'next/navigation';
+import TagSelector from './TagSelector';
 
 export default function CreateListForm() {
   const { user, loading } = useUser();
@@ -15,6 +16,7 @@ export default function CreateListForm() {
     description: '',
     isPublic: true,
   });
+  const [selectedTags, setSelectedTags] = useState<string[]>([]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -32,6 +34,7 @@ export default function CreateListForm() {
         },
         body: JSON.stringify({
           ...formData,
+          tags: selectedTags,
           idToken,
         }),
       });
@@ -121,6 +124,12 @@ export default function CreateListForm() {
                 {formData.description.length}/500 characters
               </p>
             </div>
+
+            <TagSelector
+              selectedTags={selectedTags}
+              onTagsChange={setSelectedTags}
+              placeholder="Add tags to help others discover your list..."
+            />
 
             <div className="flex items-center gap-3">
               <input

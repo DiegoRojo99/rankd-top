@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { useUser } from '@/context/UserContext';
 import Link from 'next/link';
 import { Calendar, Heart, MessageCircle, Eye, EyeOff, Plus, ListOrdered } from 'lucide-react';
+import Tag from '@/components/Tag';
 
 type ListData = {
   id: string;
@@ -15,6 +16,13 @@ type ListData = {
     username: string;
     image?: string;
   };
+  tags: {
+    tag: {
+      id: string;
+      name: string;
+      color: string;
+    };
+  }[];
   _count: {
     items: number;
     likes: number;
@@ -143,6 +151,25 @@ export default function MyListsPage() {
                     <p className="text-stone-600 text-sm mb-4 line-clamp-2">
                       {list.description}
                     </p>
+                  )}
+                  
+                  {/* Tags */}
+                  {list.tags && list.tags.length > 0 && (
+                    <div className="flex flex-wrap gap-1 mb-4">
+                      {list.tags.slice(0, 3).map(({ tag }) => (
+                        <Tag
+                          key={tag.id}
+                          name={tag.name}
+                          color={tag.color}
+                          size="sm"
+                        />
+                      ))}
+                      {list.tags.length > 3 && (
+                        <span className="text-xs text-stone-500 px-2 py-1">
+                          +{list.tags.length - 3} more
+                        </span>
+                      )}
+                    </div>
                   )}
                   
                   <div className="flex items-center justify-between pt-4 border-t-2 border-stone-950">
