@@ -156,9 +156,9 @@ export default function TagSelector({ selectedTags, onTagsChange, placeholder = 
                 >
                   <Hash className="w-3 h-3 text-stone-400" />
                   <span>{tag.name}</span>
-                  <span className="ml-auto text-xs text-stone-500">
+                  {/* <span className="ml-auto text-xs text-stone-500">
                     {tag._count?.lists || 0} posts
-                  </span>
+                  </span> */}
                 </button>
               ))
             ) : inputValue.length >= 2 ? (

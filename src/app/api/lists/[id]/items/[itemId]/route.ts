@@ -2,9 +2,9 @@ import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { adminAuth } from '@/lib/firebaseAdmin';
 
-export async function DELETE(request: NextRequest, { params }: { params: { id: string; itemId: string } }) {
+export async function DELETE(request: NextRequest, { params }: { params: Promise<{ id: string; itemId: string }> }) {
   try {
-    const { id: listId, itemId } = params;
+    const { id: listId, itemId } = await params;
     const { idToken } = await request.json();
 
     if (!idToken) {
