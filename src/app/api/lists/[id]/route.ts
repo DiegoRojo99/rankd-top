@@ -11,6 +11,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
           select: {
             username: true,
             image: true,
+            firebaseUid: true,
           }
         },
         items: {

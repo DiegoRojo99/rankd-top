@@ -3,7 +3,8 @@
 import { useState, useEffect } from 'react';
 import { useParams } from 'next/navigation';
 import { useUser } from '@/context/UserContext';
-import { Calendar, Heart, MessageCircle, Eye, EyeOff, Plus } from 'lucide-react';
+import { Calendar, Heart, MessageCircle, Eye, EyeOff, Plus, Trash2 } from 'lucide-react';
+import AddItemForm from '@/components/AddItemForm';
 
 type ListData = {
   id: string;
@@ -11,9 +12,11 @@ type ListData = {
   description?: string;
   isPublic: boolean;
   createdAt: string;
+  userId: string; // Add userId to check ownership
   user: {
     username: string;
     image?: string;
+    firebaseUid?: string;
   };
   items: {
     id: string;
@@ -59,6 +62,43 @@ export default function ListDetailPage() {
     }
   };
 
+  const handleItemAdded = () => {
+    // Refresh the list data when an item is added
+    fetchList();
+  };
+
+  const handleDeleteItem = async (itemId: string) => {
+    if (!confirm('Are you sure you want to delete this item?')) {
+      return;
+    }
+
+    try {
+      const idToken = await fetch('/api/auth/token'); // We'll need this if you have a token endpoint
+      // For now, let's get the token directly from Firebase
+      const { getIdToken } = await import('firebase/auth');
+      const { auth } = await import('@/lib/firebaseClient');
+      const token = await getIdToken(auth.currentUser!);
+      
+      const response = await fetch(`/api/lists/${params.id}/items/${itemId}`, {
+        method: 'DELETE',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ idToken: token }),
+      });
+
+      if (response.ok) {
+        fetchList(); // Refresh the list
+      } else {
+        const error = await response.json();
+        alert(`Error: ${error.error}`);
+      }
+    } catch (error) {
+      console.error('Error deleting item:', error);
+      alert('Failed to delete item. Please try again.');
+    }
+  };
+
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
@@ -86,7 +126,7 @@ export default function ListDetailPage() {
     );
   }
 
-  const isOwner = user?.id === listData.user.username; // This needs to be fixed when you implement proper user matching
+  const isOwner = user?.id === listData.user.firebaseUid;
 
   return (
     <div className="min-h-screen py-12 px-4">
@@ -194,6 +234,10 @@ export default function ListDetailPage() {
                       src={item.image}
                       alt={item.name}
                       className="w-16 h-16 object-cover rounded-lg border-2 border-stone-950"
+                      onError={(e) => {
+                        // Hide broken images
+                        e.currentTarget.style.display = 'none';
+                      }}
                     />
                   )}
                   <div className="flex-1">
@@ -202,28 +246,28 @@ export default function ListDetailPage() {
                       <p className="text-sm text-stone-600 mt-1">{item.note}</p>
                     )}
                   </div>
+                  {isOwner && (
+                    <button
+                      onClick={() => handleDeleteItem(item.id)}
+                      className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                      title="Delete item"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  )}
                 </div>
               ))}
             </div>
           )}
         </div>
 
-        {/* Add Item Modal - Simple for MVP */}
+        {/* Add Item Modal */}
         {showAddItem && isOwner && (
-          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-            <div className="card-brutal bg-cream p-6 w-full max-w-md">
-              <h3 className="font-heading text-xl font-bold mb-4">Add Item</h3>
-              <p className="text-stone-600 mb-4">
-                This feature is coming soon! For now, you can create lists but adding items will be implemented in the next version.
-              </p>
-              <button 
-                onClick={() => setShowAddItem(false)}
-                className="btn-brutal bg-stone-200 text-stone-950 w-full"
-              >
-                Close
-              </button>
-            </div>
-          </div>
+          <AddItemForm
+            listId={listData.id}
+            onClose={() => setShowAddItem(false)}
+            onItemAdded={handleItemAdded}
+          />
         )}
       </div>
     </div>
