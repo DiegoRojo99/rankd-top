@@ -13,7 +13,7 @@ model User {
   email      String   @unique
   image      String?
   provider   String?  // e.g., 'firebase', 'google', 'github'
-  firebaseUid String? // Firebase Auth UID (or OAuth provider user id)
+  firebaseUid String? @unique // Firebase Auth UID (or OAuth provider user id)
   createdAt  DateTime @default(now())
 
   lists      List[]
