@@ -18,14 +18,14 @@ export async function POST(req: NextRequest) {
         username: name || email,
         image: picture,
         provider,
-        providerId: uid,
+        firebaseUid: uid,
       },
       create: {
         email,
         username: name || email,
         image: picture,
         provider,
-        providerId: uid,
+        firebaseUid: uid,
       },
     });
     return NextResponse.json({ user });
