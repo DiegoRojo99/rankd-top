@@ -4,15 +4,23 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Calendar, Heart, MessageCircle, Eye, Search, Hash } from 'lucide-react';
 import Tag from '@/components/Tag';
-import { List, Tag } from '@prisma/client';
 
-type ListData = List & {
+type ListData = {
+  id: string;
+  title: string;
+  description?: string;
+  isPublic: boolean;
+  createdAt: string;
   user: {
     username: string;
     image?: string;
   };
   tags: {
-    tag: Tag;
+    tag: {
+      id: string;
+      name: string;
+      color: string;
+    };
   }[];
   _count: {
     items: number;
@@ -20,7 +28,10 @@ type ListData = List & {
   };
 };
 
-type TagData = Tag & {
+type TagData = {
+  id: string;
+  name: string;
+  color: string;
   _count: {
     lists: number;
   };
