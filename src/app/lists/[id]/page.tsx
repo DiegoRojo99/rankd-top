@@ -3,8 +3,9 @@
 import { useState, useEffect } from 'react';
 import { useParams } from 'next/navigation';
 import { useUser } from '@/context/UserContext';
-import { Calendar, Heart, MessageCircle, Eye, EyeOff, Plus, Trash2 } from 'lucide-react';
+import { Calendar, Heart, MessageCircle, Eye, EyeOff, Plus } from 'lucide-react';
 import AddItemForm from '@/components/AddItemForm';
+import DraggableListItem from '@/components/DraggableListItem';
 
 type ListData = {
   id: string;
@@ -38,6 +39,9 @@ export default function ListDetailPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [showAddItem, setShowAddItem] = useState(false);
+  const [dragOverIndex, setDragOverIndex] = useState<number | null>(null);
+  const [dragStartIndex, setDragStartIndex] = useState<number | null>(null);
+  const [isReordering, setIsReordering] = useState(false);
 
   useEffect(() => {
     if (params.id) {
@@ -96,6 +100,84 @@ export default function ListDetailPage() {
     } catch (error) {
       console.error('Error deleting item:', error);
       alert('Failed to delete item. Please try again.');
+    }
+  };
+
+  const handleDragStart = (e: React.DragEvent, index: number) => {
+    setDragStartIndex(index);
+    e.dataTransfer.effectAllowed = 'move';
+  };
+
+  const handleDragOver = (e: React.DragEvent) => {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'move';
+  };
+
+  const handleDragEnter = (index: number) => {
+    if (dragStartIndex !== index) {
+      setDragOverIndex(index);
+    }
+  };
+
+  const handleDragLeave = () => {
+    setDragOverIndex(null);
+  };
+
+  const handleDrop = async (e: React.DragEvent, dropIndex: number) => {
+    e.preventDefault();
+    
+    if (dragStartIndex === null || dragStartIndex === dropIndex || !listData) {
+      setDragStartIndex(null);
+      setDragOverIndex(null);
+      return;
+    }
+
+    setIsReordering(true);
+    
+    try {
+      // Create new order
+      const newItems = [...listData.items];
+      const [movedItem] = newItems.splice(dragStartIndex, 1);
+      newItems.splice(dropIndex, 0, movedItem);
+      
+      // Update UI optimistically
+      setListData({
+        ...listData,
+        items: newItems
+      });
+
+      // Get auth token
+      const { getIdToken } = await import('firebase/auth');
+      const { auth } = await import('@/lib/firebaseClient');
+      const token = await getIdToken(auth.currentUser!);
+      
+      // Send reorder request
+      const response = await fetch(`/api/lists/${params.id}/reorder`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          itemIds: newItems.map(item => item.id),
+          idToken: token,
+        }),
+      });
+
+      if (!response.ok) {
+        // Revert on error
+        fetchList();
+        const error = await response.json();
+        alert(`Error: ${error.error}`);
+      }
+    } catch (error) {
+      // Revert on error
+      fetchList();
+      console.error('Error reordering items:', error);
+      alert('Failed to reorder items. Please try again.');
+    } finally {
+      setIsReordering(false);
+      setDragStartIndex(null);
+      setDragOverIndex(null);
     }
   };
 
@@ -193,9 +275,16 @@ export default function ListDetailPage() {
         {/* List Items */}
         <div className="card-brutal p-8">
           <div className="flex items-center justify-between mb-6">
-            <h2 className="font-heading text-xl font-bold">
-              Ranked Items ({listData.items.length})
-            </h2>
+            <div>
+              <h2 className="font-heading text-xl font-bold">
+                Ranked Items ({listData.items.length})
+              </h2>
+              {isOwner && listData.items.length > 0 && (
+                <p className="text-sm text-stone-600 mt-1">
+                  💡 Drag items to reorder your ranking
+                </p>
+              )}
+            </div>
             {isOwner && (
               <button 
                 onClick={() => setShowAddItem(true)}
@@ -220,42 +309,26 @@ export default function ListDetailPage() {
               )}
             </div>
           ) : (
-            <div className="space-y-4">
-              {listData.items.map((item, index) => (
-                <div 
-                  key={item.id}
-                  className="flex items-center gap-4 p-4 border-2 border-stone-950 rounded-lg bg-white"
-                >
-                  <div className="w-8 h-8 bg-orange-500 text-white rounded-full flex items-center justify-center font-bold">
-                    {index + 1}
-                  </div>
-                  {item.image && (
-                    <img
-                      src={item.image}
-                      alt={item.name}
-                      className="w-16 h-16 object-cover rounded-lg border-2 border-stone-950"
-                      onError={(e) => {
-                        // Hide broken images
-                        e.currentTarget.style.display = 'none';
-                      }}
-                    />
-                  )}
-                  <div className="flex-1">
-                    <h3 className="font-bold text-stone-950">{item.name}</h3>
-                    {item.note && (
-                      <p className="text-sm text-stone-600 mt-1">{item.note}</p>
-                    )}
-                  </div>
-                  {isOwner && (
-                    <button
-                      onClick={() => handleDeleteItem(item.id)}
-                      className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors"
-                      title="Delete item"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
-                  )}
+            <div className={`space-y-4 transition-opacity duration-300 ${isReordering ? 'opacity-75' : ''}`}>
+              {isOwner && isReordering && (
+                <div className="text-center text-orange-600 text-sm mb-4 animate-pulse">
+                  🔄 Updating ranking order...
                 </div>
+              )}
+              {listData.items.map((item, index) => (
+                <DraggableListItem
+                  key={item.id}
+                  item={item}
+                  index={index}
+                  isOwner={isOwner}
+                  onDelete={handleDeleteItem}
+                  onDragStart={handleDragStart}
+                  onDragOver={handleDragOver}
+                  onDragEnter={handleDragEnter}
+                  onDragLeave={handleDragLeave}
+                  onDrop={handleDrop}
+                  isDragOver={dragOverIndex === index}
+                />
               ))}
             </div>
           )}

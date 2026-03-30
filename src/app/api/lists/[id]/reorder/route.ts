@@ -50,20 +50,38 @@ export async function PUT(request: NextRequest, { params }: { params: Promise<{ 
       );
     }
 
-    // Update positions for each item
-    const updatePromises = itemIds.map((itemId: string, index: number) =>
-      prisma.listItem.update({
-        where: {
-          id: itemId,
-          listId: listId, // Ensure item belongs to this list
-        },
-        data: {
-          position: index + 1,
-        },
-      })
-    );
+    // Update positions using a transaction with a safe temporary position strategy
+    await prisma.$transaction(async (tx) => {
+      // Step 1: Set all items to unique temporary negative positions
+      const tempUpdatePromises = itemIds.map((itemId: string, index: number) =>
+        tx.listItem.update({
+          where: {
+            id: itemId,
+            listId: listId, // Ensure item belongs to this list
+          },
+          data: {
+            position: -100 - index, // Use small negative numbers to avoid conflicts
+          },
+        })
+      );
 
-    await Promise.all(updatePromises);
+      await Promise.all(tempUpdatePromises);
+
+      // Step 2: Update to final positive positions
+      const finalUpdatePromises = itemIds.map((itemId: string, index: number) =>
+        tx.listItem.update({
+          where: {
+            id: itemId,
+            listId: listId,
+          },
+          data: {
+            position: index + 1,
+          },
+        })
+      );
+
+      await Promise.all(finalUpdatePromises);
+    });
 
     return NextResponse.json({ success: true });
   } catch (error) {
