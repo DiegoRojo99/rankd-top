@@ -8,19 +8,19 @@ datasource db {
 }
 
 model User {
-  id        String   @id @default(cuid())
-  username  String   @unique
-  email     String   @unique
-  image     String?
-  provider  String?  // for OAuth provider (e.g., google, github)
-  providerId String? // for OAuth provider user id
-  createdAt DateTime @default(now())
+  id         String   @id @default(cuid())
+  username   String   @unique
+  email      String   @unique
+  image      String?
+  provider   String?  // e.g., 'firebase', 'google', 'github'
+  firebaseUid String? // Firebase Auth UID (or OAuth provider user id)
+  createdAt  DateTime @default(now())
 
-  lists     List[]
-  likes     Like[]
-  comments  Comment[]
-  bookmarks Bookmark[]
-  favorites Favorite[]
+  lists      List[]
+  likes      Like[]
+  comments   Comment[]
+  bookmarks  Bookmark[]
+  favorites  Favorite[]
 }
 
 model List {
