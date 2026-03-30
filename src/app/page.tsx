@@ -1,4 +1,5 @@
 import { ListOrdered, Share2, Image, Trophy } from "lucide-react";
+import Link from "next/link";
 
 const Landing = () => {
   const features = [
@@ -98,15 +99,103 @@ const Landing = () => {
         </div>
       </section>
 
+      {/* Browse Lists Section */}
+      <section className="py-20 px-4">
+        <div className="container mx-auto max-w-6xl">
+          <div className="text-center mb-16">
+            <h2 className="font-heading text-3xl md:text-4xl font-bold text-stone-950 mb-4">
+              Discover Amazing Lists
+            </h2>
+            <p className="text-stone-600 max-w-2xl mx-auto">
+              Get inspired by what others have created. Browse public lists and find new favorites to explore.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            {/* Sample Public Lists - these would be fetched from API in real implementation */}
+            <div className="card-brutal p-6">
+              <h3 className="font-heading text-lg font-bold mb-2">Best Sci-Fi Movies 🚀</h3>
+              <p className="text-stone-600 text-sm mb-4">by SpaceExplorer</p>
+              <div className="space-y-2">
+                {['Blade Runner 2049', 'Dune', 'Interstellar'].map((item, i) => (
+                  <div key={i} className="flex items-center gap-2">
+                    <span className="w-6 h-6 bg-orange-500 text-white text-xs rounded-full flex items-center justify-center">
+                      {i + 1}
+                    </span>
+                    <span className="text-sm">{item}</span>
+                  </div>
+                ))}
+                <p className="text-xs text-stone-500 pt-2">+7 more items</p>
+              </div>
+            </div>
+
+            <div className="card-brutal p-6">
+              <h3 className="font-heading text-lg font-bold mb-2">Top Travel Destinations 🌎</h3>
+              <p className="text-stone-600 text-sm mb-4">by Wanderlust</p>
+              <div className="space-y-2">
+                {['Tokyo, Japan', 'Iceland', 'New Zealand'].map((item, i) => (
+                  <div key={i} className="flex items-center gap-2">
+                    <span className="w-6 h-6 bg-orange-500 text-white text-xs rounded-full flex items-center justify-center">
+                      {i + 1}
+                    </span>
+                    <span className="text-sm">{item}</span>
+                  </div>
+                ))}
+                <p className="text-xs text-stone-500 pt-2">+12 more items</p>
+              </div>
+            </div>
+
+            <div className="card-brutal p-6">
+              <h3 className="font-heading text-lg font-bold mb-2">Best Coffee Shops ☕</h3>
+              <p className="text-stone-600 text-sm mb-4">by CaffeineAddict</p>
+              <div className="space-y-2">
+                {['Blue Bottle', 'Intelligentsia', 'Stumptown'].map((item, i) => (
+                  <div key={i} className="flex items-center gap-2">
+                    <span className="w-6 h-6 bg-orange-500 text-white text-xs rounded-full flex items-center justify-center">
+                      {i + 1}
+                    </span>
+                    <span className="text-sm">{item}</span>
+                  </div>
+                ))}
+                <p className="text-xs text-stone-500 pt-2">+8 more items</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="text-center">
+            <Link 
+              href="/browse"
+              className="btn-brutal bg-stone-200 text-stone-950"
+            >
+              Browse All Lists
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* CTA Section */}
       <section className="py-20 bg-orange-500 border-y-2 border-stone-950">
         <div className="container mx-auto px-4 md:px-8 max-w-4xl text-center">
           <h2 className="font-heading text-3xl md:text-5xl font-bold text-white mb-6">
-            Ready to Start?
+            Ready to Start Ranking?
           </h2>
           <p className="text-orange-100 text-lg mb-8 max-w-2xl mx-auto">
-            Join us today and start creating your own ranked lists.
+            Join us today and start creating your own ranked lists. Share your favorites with the world!
           </p>
+          <div className="flex gap-4 justify-center">
+            <Link 
+              href="/create-list"
+              className="btn-brutal bg-white text-orange-500 font-bold"
+            >
+              Create Your First List
+            </Link>
+            <Link 
+              href="/browse"
+              className="btn-brutal bg-orange-600 text-white"
+            >
+              Browse Lists
+            </Link>
+          </div>
         </div>
       </section>
 
