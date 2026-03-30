@@ -13,7 +13,7 @@ model User {
   email      String   @unique
   image      String?
   provider   String?  // e.g., 'firebase', 'google', 'github'
-  firebaseUid String? // Firebase Auth UID (or OAuth provider user id)
+  firebaseUid String? @unique // Firebase Auth UID (or OAuth provider user id)
   createdAt  DateTime @default(now())
 
   lists      List[]
@@ -116,6 +116,7 @@ model Favorite {
 model Tag {
   id    String @id @default(cuid())
   name  String @unique
+  color String // e.g., hex code for tag color
 
   lists ListTag[]
 }

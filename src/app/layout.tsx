@@ -39,7 +39,7 @@ export default function RootLayout({
           <Navigation />
 
           {/* Main Content */}
-          <main className="flex-1 mt-20">{children}</main>
+          <main className="flex-1">{children}</main>
 
           {/* Footer */}
           <Footer />
