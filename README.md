@@ -23,6 +23,10 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+## Importing list items
+
+On a list you own, select **Import Items** to paste names or upload a CSV file. Choose new lines, commas, or semicolons as separators and review the preview before importing. Comma- and semicolon-separated input also accepts new lines and quoted values (use two quotes for a literal quote). Every CSV cell, including a header, becomes an item; remove unwanted headers in the editor. Empty cells are ignored. Imports append up to 500 names at a time, each at most 100 characters.
+
 
 You can start editing the landing page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
