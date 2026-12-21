@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useId, useRef } from 'react';
 import { X, Plus, Hash } from 'lucide-react';
 
 type Tag = {
@@ -13,13 +13,15 @@ type TagSelectorProps = {
   selectedTags: string[];
   onTagsChange: (tags: string[]) => void;
   placeholder?: string;
+  disabled?: boolean;
 };
 
-export default function TagSelector({ selectedTags, onTagsChange, placeholder = "Add tags..." }: TagSelectorProps) {
+export default function TagSelector({ selectedTags, onTagsChange, placeholder = "Add tags...", disabled = false }: TagSelectorProps) {
   const [inputValue, setInputValue] = useState('');
   const [suggestions, setSuggestions] = useState<Tag[]>([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const inputId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
 
   // Debounced search for existing tags
@@ -84,7 +86,7 @@ export default function TagSelector({ selectedTags, onTagsChange, placeholder = 
 
   return (
     <div className="relative">
-      <label className="block text-sm font-bold text-stone-950 mb-2">
+      <label htmlFor={inputId} className="block text-sm font-bold text-stone-950 mb-2">
         Tags (Optional)
       </label>
       
@@ -100,6 +102,8 @@ export default function TagSelector({ selectedTags, onTagsChange, placeholder = 
             <button
               type="button"
               onClick={() => removeTag(tag)}
+              disabled={disabled}
+              aria-label={`Remove ${tag} tag`}
               className="ml-1 hover:text-orange-900"
             >
               <X className="w-3 h-3" />
@@ -112,7 +116,9 @@ export default function TagSelector({ selectedTags, onTagsChange, placeholder = 
       <div className="relative">
         <input
           ref={inputRef}
+          id={inputId}
           type="text"
+          disabled={disabled}
           value={inputValue}
           onChange={(e) => {
             setInputValue(e.target.value);
@@ -134,6 +140,7 @@ export default function TagSelector({ selectedTags, onTagsChange, placeholder = 
           <button
             type="button"
             onClick={() => addTag(inputValue)}
+            disabled={disabled}
             className="absolute right-2 top-1/2 transform -translate-y-1/2 p-1 text-orange-600 hover:text-orange-700"
             title="Add tag"
           >
@@ -142,7 +149,7 @@ export default function TagSelector({ selectedTags, onTagsChange, placeholder = 
         )}
 
         {/* Suggestions Dropdown */}
-        {showSuggestions && (inputValue.length >= 2 || suggestions.length > 0) && (
+        {!disabled && showSuggestions && (inputValue.length >= 2 || suggestions.length > 0) && (
           <div className="absolute z-10 w-full mt-1 bg-white border-2 border-stone-950 rounded-lg shadow-lg max-h-48 overflow-y-auto">
             {isLoading ? (
               <div className="px-3 py-2 text-gray-500 text-sm">Loading...</div>
@@ -168,7 +175,7 @@ export default function TagSelector({ selectedTags, onTagsChange, placeholder = 
                 className="w-full text-left px-3 py-2 hover:bg-orange-50 flex items-center gap-2"
               >
                 <Plus className="w-3 h-3 text-orange-500" />
-                <span>Create "{inputValue.trim()}"</span>
+                <span>Create &quot;{inputValue.trim()}&quot;</span>
               </button>
             ) : null}
           </div>

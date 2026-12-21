@@ -3,8 +3,9 @@
 import { useState, useEffect } from 'react';
 import { useParams } from 'next/navigation';
 import { useUser } from '@/context/UserContext';
-import { Calendar, Heart, MessageCircle, Eye, EyeOff, Plus, Upload } from 'lucide-react';
+import { Calendar, Heart, MessageCircle, Eye, EyeOff, Plus, Upload, Pencil } from 'lucide-react';
 import AddItemForm from '@/components/AddItemForm';
+import EditListForm, { type ListDetails } from '@/components/EditListForm';
 import ImportItemsForm from '@/components/ImportItemsForm';
 import DraggableListItem from '@/components/DraggableListItem';
 import Tag from '@/components/Tag';
@@ -12,14 +13,14 @@ import Tag from '@/components/Tag';
 type ListData = {
   id: string;
   title: string;
-  description?: string;
+  description: string | null;
   isPublic: boolean;
   createdAt: string;
   userId: string; // Add userId to check ownership
   user: {
     username: string;
     image?: string;
-    firebaseUid?: string;
+    firebaseUid: string | null;
   };
   items: {
     id: string;
@@ -49,6 +50,7 @@ export default function ListDetailPage() {
   const [error, setError] = useState<string | null>(null);
   const [showAddItem, setShowAddItem] = useState(false);
   const [showImportItems, setShowImportItems] = useState(false);
+  const [showEditList, setShowEditList] = useState(false);
   const [dragOverIndex, setDragOverIndex] = useState<number | null>(null);
   const [dragStartIndex, setDragStartIndex] = useState<number | null>(null);
   const [isReordering, setIsReordering] = useState(false);
@@ -218,15 +220,15 @@ export default function ListDetailPage() {
     );
   }
 
-  const isOwner = user?.id === listData.user.firebaseUid;
+  const isOwner = !!user && user.id === listData.user.firebaseUid;
 
   return (
     <div className="min-h-screen py-8 sm:py-12 px-4">
       <div className="container mx-auto max-w-4xl">
         {/* List Header */}
         <div className="card-brutal p-4 sm:p-8 mb-8">
-          <div className="flex items-start justify-between mb-6">
-            <div className="flex-1">
+          <div className="flex flex-col items-start gap-4 sm:flex-row sm:justify-between mb-6">
+            <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2 mb-2">
                 {listData.isPublic ? (
                   <Eye className="w-5 h-5 text-green-500" />
@@ -258,6 +260,12 @@ export default function ListDetailPage() {
                 </div>
               )}
             </div>
+            {isOwner && (
+              <button type="button" onClick={() => setShowEditList(true)} className="btn-brutal bg-stone-200 text-stone-950 flex items-center gap-2">
+                <Pencil className="w-4 h-4" />
+                Edit List
+              </button>
+            )}
           </div>
 
           {/* List Meta */}
@@ -374,6 +382,15 @@ export default function ListDetailPage() {
             listId={listData.id}
             onClose={() => setShowImportItems(false)}
             onItemsImported={handleItemAdded}
+          />
+        )}
+        {showEditList && isOwner && (
+          <EditListForm
+            key={listData.id}
+            listId={listData.id}
+            list={listData}
+            onClose={() => setShowEditList(false)}
+            onSaved={(updated: ListDetails) => setListData(current => current ? { ...current, ...updated } : current)}
           />
         )}
       </div>
