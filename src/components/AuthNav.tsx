@@ -3,10 +3,9 @@
 import { useUser } from "@/context/UserContext";
 import { signOut } from "firebase/auth";
 import { auth } from "@/lib/firebaseClient";
-import { Plus, User, Search } from "lucide-react";
 import Link from "next/link";
 
-export function AuthNav() {
+export function AuthNav({ onNavigate }: { onNavigate?: () => void }) {
   const { user, loading } = useUser();
 
   if (loading) {
@@ -21,6 +20,7 @@ export function AuthNav() {
     return (
       <Link 
         href="/login" 
+        onClick={onNavigate}
         className="btn-brutal bg-orange-500 text-white text-sm px-3 py-1 md:px-4 md:py-2"
       >
         Login
@@ -33,7 +33,7 @@ export function AuthNav() {
       {/* My Lists Link - Desktop only, mobile in hamburger menu */}
       <Link 
         href="/my-lists"
-        className="text-stone-950 hover:text-orange-500 font-medium hidden lg:block"
+        className="text-stone-950 hover:text-orange-500 font-medium hidden md:block"
       >
         My Lists
       </Link>
@@ -51,7 +51,7 @@ export function AuthNav() {
           {user.username}
         </span>
         <button 
-          onClick={() => signOut(auth)} 
+          onClick={() => { signOut(auth); onNavigate?.(); }}
           className="btn-brutal bg-stone-200 text-stone-950 text-sm px-3 py-1 md:px-4 md:py-2"
         >
           Logout

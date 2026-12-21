@@ -59,7 +59,7 @@ export default function DraggableListItem({
 
   return (
     <div 
-      className={`flex items-center gap-4 p-4 border-2 border-stone-950 rounded-lg bg-white transition-all duration-200 ${
+      className={`flex items-center gap-2 p-2 sm:gap-4 sm:p-4 border-2 border-stone-950 rounded-lg bg-white transition-all duration-200 ${
         isDragging ? 'opacity-50 scale-95 rotate-1' : ''
       } ${
         isDragOver ? 'border-orange-500 bg-orange-50 shadow-lg scale-105' : ''
@@ -92,7 +92,7 @@ export default function DraggableListItem({
         <img
           src={item.image}
           alt={item.name}
-          className="w-16 h-16 object-cover rounded-lg border-2 border-stone-950 flex-shrink-0"
+          className="w-10 h-10 sm:w-16 sm:h-16 object-cover rounded-lg border-2 border-stone-950 flex-shrink-0"
           onError={(e) => {
             e.currentTarget.style.display = 'none';
           }}

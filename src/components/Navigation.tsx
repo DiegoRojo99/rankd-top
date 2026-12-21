@@ -30,29 +30,28 @@ export function Navigation() {
             </Link>
           </div>
           
-          {/* Mobile Menu Button + Auth */}
-          <div className="flex items-center gap-2">
-            <button
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="md:hidden p-2 text-stone-950 hover:bg-stone-100 rounded-lg transition-colors"
-              aria-label="Menu"
-            >
-              {isMobileMenuOpen ? (
-                <X className="w-5 h-5" />
-              ) : (
-                <Menu className="w-5 h-5" />
-              )}
-            </button>
-            
-            <div className="flex items-center gap-3">
-              <AuthNav />
-            </div>
+          <div className="hidden md:block">
+            <AuthNav />
           </div>
+          <button
+            type="button"
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            className="md:hidden p-2 text-stone-950 hover:bg-stone-100 rounded-lg transition-colors"
+            aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-menu"
+          >
+            {isMobileMenuOpen ? (
+              <X className="w-5 h-5" />
+            ) : (
+              <Menu className="w-5 h-5" />
+            )}
+          </button>
         </div>
         
         {/* Mobile Menu */}
         {isMobileMenuOpen && (
-          <div className="md:hidden py-4 border-t border-stone-200 mt-2">
+          <div id="mobile-menu" className="md:hidden py-4 border-t border-stone-200 mt-2">
             <div className="space-y-4">
               <Link 
                 href="/browse"
@@ -70,6 +69,7 @@ export function Navigation() {
                 <ListOrdered className="w-4 h-4" />
                 My Lists
               </Link>
+              <AuthNav onNavigate={() => setIsMobileMenuOpen(false)} />
             </div>
           </div>
         )}
