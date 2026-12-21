@@ -80,12 +80,12 @@ export default function MyListsPage() {
   }
 
   return (
-    <div className="min-h-screen py-12 px-4">
+    <div className="min-h-screen py-6 md:py-12 px-4">
       <div className="container mx-auto max-w-6xl">
         {/* Header */}
-        <div className="flex items-center justify-between mb-8">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
           <div>
-            <h1 className="font-heading text-3xl font-bold text-stone-950 mb-2">
+            <h1 className="font-heading text-2xl md:text-3xl font-bold text-stone-950 mb-2">
               My Lists
             </h1>
             <p className="text-stone-600">
@@ -94,10 +94,10 @@ export default function MyListsPage() {
           </div>
           <Link 
             href="/create-list"
-            className="btn-brutal bg-orange-500 text-white flex items-center gap-2"
+            className="btn-brutal bg-orange-500 text-white flex items-center justify-center gap-2 w-full sm:w-auto"
           >
             <Plus className="w-4 h-4" />
-            Create New List
+            <span className="sm:inline">Create New List</span>
           </Link>
         </div>
 
@@ -123,39 +123,39 @@ export default function MyListsPage() {
             </div>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
             {lists.map((list) => (
               <Link key={list.id} href={`/lists/${list.id}`}>
-                <div className="card-brutal p-6 hover:shadow-hard-lg transition-shadow cursor-pointer">
-                  <div className="flex items-start justify-between mb-4">
+                <div className="card-brutal p-4 md:p-6 hover:shadow-hard-lg transition-shadow cursor-pointer h-full flex flex-col">
+                  <div className="flex items-start justify-between mb-3 md:mb-4">
                     <div className="flex items-center gap-2">
                       {list.isPublic ? (
                         <Eye className="w-4 h-4 text-green-500" />
                       ) : (
                         <EyeOff className="w-4 h-4 text-stone-500" />
                       )}
-                      <span className="text-sm text-stone-600">
+                      <span className="text-xs md:text-sm text-stone-600">
                         {list.isPublic ? 'Public' : 'Private'}
                       </span>
                     </div>
-                    <div className="text-sm text-stone-600">
+                    <div className="text-xs md:text-sm text-stone-600">
                       {list._count.items} items
                     </div>
                   </div>
                   
-                  <h3 className="font-heading text-lg font-bold text-stone-950 mb-2 line-clamp-2">
+                  <h3 className="font-heading text-base md:text-lg font-bold text-stone-950 mb-2 line-clamp-2 flex-grow">
                     {list.title}
                   </h3>
                   
                   {list.description && (
-                    <p className="text-stone-600 text-sm mb-4 line-clamp-2">
+                    <p className="text-stone-600 text-xs md:text-sm mb-3 md:mb-4 line-clamp-2">
                       {list.description}
                     </p>
                   )}
                   
                   {/* Tags */}
                   {list.tags && list.tags.length > 0 && (
-                    <div className="flex flex-wrap gap-1 mb-4">
+                    <div className="flex flex-wrap gap-1 mb-3 md:mb-4">
                       {list.tags.slice(0, 3).map(({ tag }) => (
                         <Tag
                           key={tag.id}
@@ -172,16 +172,16 @@ export default function MyListsPage() {
                     </div>
                   )}
                   
-                  <div className="flex items-center justify-between pt-4 border-t-2 border-stone-950">
-                    <div className="flex items-center gap-2 text-stone-600">
-                      <Calendar className="w-4 h-4" />
-                      <span className="text-xs">
+                  <div className="flex items-center justify-between pt-3 md:pt-4 border-t-2 border-stone-950 mt-auto">
+                    <div className="flex items-center gap-1 md:gap-2 text-stone-600 min-w-0">
+                      <Calendar className="w-3 h-3 md:w-4 md:h-4 flex-shrink-0" />
+                      <span className="text-xs truncate">
                         {new Date(list.createdAt).toLocaleDateString()}
                       </span>
                     </div>
                     <div className="flex items-center gap-3">
                       <div className="flex items-center gap-1 text-stone-600">
-                        <Heart className="w-4 h-4" />
+                        <Heart className="w-3 h-3 md:w-4 md:h-4" />
                         <span className="text-xs">{list._count.likes}</span>
                       </div>
                     </div>

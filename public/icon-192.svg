@@ -1,0 +1,21 @@
+<svg width="192" height="192" viewBox="0 0 192 192" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="192" height="192" rx="32" fill="#f97316"/>
+  <rect x="24" y="24" width="144" height="144" rx="24" fill="white" stroke="#000" stroke-width="3"/>
+  
+  <!-- List Icon -->
+  <rect x="48" y="60" width="96" height="8" rx="4" fill="#000"/>
+  <rect x="48" y="80" width="72" height="8" rx="4" fill="#666"/>
+  <rect x="48" y="100" width="84" height="8" rx="4" fill="#666"/>
+  <rect x="48" y="120" width="60" height="8" rx="4" fill="#666"/>
+  
+  <!-- Numbers -->
+  <circle cx="42" cy="64" r="6" fill="#f97316"/>
+  <circle cx="42" cy="84" r="6" fill="#f97316"/>
+  <circle cx="42" cy="104" r="6" fill="#f97316"/>
+  <circle cx="42" cy="124" r="6" fill="#f97316"/>
+  
+  <text x="42" y="69" text-anchor="middle" fill="white" font-size="8" font-weight="bold">1</text>
+  <text x="42" y="89" text-anchor="middle" fill="white" font-size="8" font-weight="bold">2</text>
+  <text x="42" y="109" text-anchor="middle" fill="white" font-size="8" font-weight="bold">3</text>
+  <text x="42" y="129" text-anchor="middle" fill="white" font-size="8" font-weight="bold">4</text>
+</svg>

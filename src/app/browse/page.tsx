@@ -90,44 +90,44 @@ export default function BrowseListsPage() {
   );
 
   return (
-    <div className="min-h-screen py-12 px-4">
+    <div className="min-h-screen py-6 md:py-12 px-4">
       <div className="container mx-auto max-w-6xl">
         {/* Header */}
-        <div className="text-center mb-12">
-          <h1 className="font-heading text-3xl font-bold text-stone-950 mb-4">
+        <div className="text-center mb-8 md:mb-12">
+          <h1 className="font-heading text-2xl md:text-3xl font-bold text-stone-950 mb-4">
             Browse Public Lists
           </h1>
-          <p className="text-stone-600 max-w-2xl mx-auto">
+          <p className="text-stone-600 max-w-2xl mx-auto text-sm md:text-base">
             Discover amazing ranked lists created by the community. Filter by tags or search for specific topics.
           </p>
         </div>
 
         {/* Search and Filters */}
-        <div className="card-brutal p-6 mb-8">
+        <div className="card-brutal p-4 md:p-6 mb-6 md:mb-8">
           {/* Search Bar */}
-          <div className="mb-6">
+          <div className="mb-4 md:mb-6">
             <div className="relative">
-              <Search className="w-5 h-5 absolute left-3 top-1/2 transform -translate-y-1/2 text-stone-400" />
+              <Search className="w-4 h-4 md:w-5 md:h-5 absolute left-3 top-1/2 transform -translate-y-1/2 text-stone-400" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search lists..."
-                className="w-full pl-10 pr-4 py-3 border-2 border-stone-950 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500"
+                className="w-full pl-9 md:pl-10 pr-4 py-2 md:py-3 text-sm md:text-base border-2 border-stone-950 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500"
               />
             </div>
           </div>
 
           {/* Tag Filter */}
           <div>
-            <h3 className="font-bold text-stone-950 mb-3 flex items-center gap-2">
+            <h3 className="font-bold text-stone-950 mb-3 flex items-center gap-2 text-sm md:text-base">
               <Hash className="w-4 h-4" />
               Filter by Tags
             </h3>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-1 md:gap-2">
               <button
                 onClick={() => setSelectedTag(null)}
-                className={`px-3 py-1 text-sm rounded-full border-2 border-stone-950 transition-colors ${
+                className={`px-2 md:px-3 py-1 text-xs md:text-sm rounded-full border-2 border-stone-950 transition-colors ${
                   selectedTag === null
                     ? 'bg-orange-500 text-white'
                     : 'bg-white text-stone-950 hover:bg-stone-50'
@@ -135,11 +135,11 @@ export default function BrowseListsPage() {
               >
                 All Lists
               </button>
-              {tags.slice(0, 15).map((tag) => (
+              {tags.slice(0, 12).map((tag) => (
                 <button
                   key={tag.id}
                   onClick={() => setSelectedTag(selectedTag === tag.name ? null : tag.name)}
-                  className={`px-3 py-1 text-sm rounded-full border transition-colors ${
+                  className={`px-2 md:px-3 py-1 text-xs md:text-sm rounded-full border transition-colors ${
                     selectedTag === tag.name
                       ? 'bg-orange-500 text-white border-orange-500'
                       : 'hover:shadow-sm'
@@ -150,7 +150,9 @@ export default function BrowseListsPage() {
                     color: selectedTag === tag.name ? 'white' : tag.color
                   }}
                 >
-                  #{tag.name} ({tag._count.lists})
+                  <span className="hidden sm:inline">#{tag.name}</span>
+                  <span className="sm:hidden">{tag.name}</span>
+                  <span className="ml-1">({tag._count.lists})</span>
                 </button>
               ))}
             </div>
@@ -195,33 +197,33 @@ export default function BrowseListsPage() {
               {selectedTag && ` with tag "${selectedTag}"`}
               {searchQuery && ` matching "${searchQuery}"`}
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
               {filteredLists.map((list) => (
                 <Link key={list.id} href={`/lists/${list.id}`}>
-                  <div className="card-brutal p-6 hover:shadow-hard-lg transition-shadow cursor-pointer">
-                    <div className="flex items-start justify-between mb-4">
+                  <div className="card-brutal p-4 md:p-6 hover:shadow-hard-lg transition-shadow cursor-pointer h-full flex flex-col">
+                    <div className="flex items-start justify-between mb-3 md:mb-4">
                       <div className="flex items-center gap-2">
                         <Eye className="w-4 h-4 text-green-500" />
-                        <span className="text-sm text-stone-600">Public</span>
+                        <span className="text-xs md:text-sm text-stone-600">Public</span>
                       </div>
-                      <div className="text-sm text-stone-600">
+                      <div className="text-xs md:text-sm text-stone-600">
                         {list._count.items} items
                       </div>
                     </div>
                     
-                    <h3 className="font-heading text-lg font-bold text-stone-950 mb-2 line-clamp-2">
+                    <h3 className="font-heading text-base md:text-lg font-bold text-stone-950 mb-2 line-clamp-2 flex-grow">
                       {list.title}
                     </h3>
                     
                     {list.description && (
-                      <p className="text-stone-600 text-sm mb-4 line-clamp-2">
+                      <p className="text-stone-600 text-xs md:text-sm mb-3 md:mb-4 line-clamp-2">
                         {list.description}
                       </p>
                     )}
                     
                     {/* Tags */}
                     {list.tags && list.tags.length > 0 && (
-                      <div className="flex flex-wrap gap-1 mb-4">
+                      <div className="flex flex-wrap gap-1 mb-3 md:mb-4">
                         {list.tags.slice(0, 3).map(({ tag }) => (
                           <Tag
                             key={tag.id}
@@ -238,26 +240,26 @@ export default function BrowseListsPage() {
                       </div>
                     )}
                     
-                    <div className="flex items-center justify-between pt-4 border-t-2 border-stone-950">
-                      <div className="flex items-center gap-2">
+                    <div className="flex items-center justify-between pt-3 md:pt-4 border-t-2 border-stone-950 mt-auto">
+                      <div className="flex items-center gap-1 md:gap-2 min-w-0 flex-1">
                         {list.user.image && (
                           <img
                             src={list.user.image}
                             alt={list.user.username}
-                            className="w-6 h-6 rounded-full border border-stone-300"
+                            className="w-5 h-5 md:w-6 md:h-6 rounded-full border border-stone-300 flex-shrink-0"
                           />
                         )}
-                        <span className="text-sm text-stone-600">
+                        <span className="text-xs md:text-sm text-stone-600 truncate">
                           {list.user.username}
                         </span>
-                        <Calendar className="w-3 h-3 text-stone-400 ml-2" />
-                        <span className="text-xs text-stone-500">
+                        <Calendar className="w-3 h-3 text-stone-400 ml-1 flex-shrink-0" />
+                        <span className="text-xs text-stone-500 hidden sm:inline">
                           {new Date(list.createdAt).toLocaleDateString()}
                         </span>
                       </div>
-                      <div className="flex items-center gap-3">
+                      <div className="flex items-center gap-3 flex-shrink-0">
                         <div className="flex items-center gap-1 text-stone-600">
-                          <Heart className="w-4 h-4" />
+                          <Heart className="w-3 h-3 md:w-4 md:h-4" />
                           <span className="text-xs">{list._count.likes}</span>
                         </div>
                       </div>
