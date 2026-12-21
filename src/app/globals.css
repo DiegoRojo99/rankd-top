@@ -59,3 +59,29 @@ body {
     -webkit-line-clamp: 3;
   }
 }
+
+/* Mobile touch improvements */
+@layer base {
+  /* Ensure minimum touch targets of 44px */
+  button, [role="button"], input[type="button"], input[type="submit"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  /* Smooth scrolling for mobile */
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  
+  /* Remove tap highlight on mobile */
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  /* Better focus visibility */
+  button:focus-visible, [role="button"]:focus-visible {
+    outline: 2px solid #f97316;
+    outline-offset: 2px;
+  }
+}

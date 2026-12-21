@@ -221,10 +221,10 @@ export default function ListDetailPage() {
   const isOwner = user?.id === listData.user.firebaseUid;
 
   return (
-    <div className="min-h-screen py-12 px-4">
+    <div className="min-h-screen py-8 sm:py-12 px-4">
       <div className="container mx-auto max-w-4xl">
         {/* List Header */}
-        <div className="card-brutal p-8 mb-8">
+        <div className="card-brutal p-4 sm:p-8 mb-8">
           <div className="flex items-start justify-between mb-6">
             <div className="flex-1">
               <div className="flex items-center gap-2 mb-2">
@@ -237,7 +237,7 @@ export default function ListDetailPage() {
                   {listData.isPublic ? 'Public' : 'Private'}
                 </span>
               </div>
-              <h1 className="font-heading text-3xl font-bold text-stone-950 mb-2">
+              <h1 className="font-heading text-3xl font-bold text-stone-950 mb-2 break-words">
                 {listData.title}
               </h1>
               {listData.description && (
@@ -261,8 +261,8 @@ export default function ListDetailPage() {
           </div>
 
           {/* List Meta */}
-          <div className="flex items-center justify-between border-t-2 border-stone-950 pt-4">
-            <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-t-2 border-stone-950 pt-4">
+            <div className="flex flex-wrap items-center gap-4 min-w-0">
               <div className="flex items-center gap-2">
                 {listData.user.image && (
                   <img
@@ -271,7 +271,7 @@ export default function ListDetailPage() {
                     className="w-8 h-8 rounded-full border-2 border-stone-950"
                   />
                 )}
-                <span className="font-medium text-stone-950">
+                <span className="font-medium text-stone-950 break-all">
                   {listData.user.username}
                 </span>
               </div>
@@ -297,8 +297,8 @@ export default function ListDetailPage() {
         </div>
 
         {/* List Items */}
-        <div className="card-brutal p-8">
-          <div className="flex items-center justify-between mb-6">
+        <div className="card-brutal p-4 sm:p-8">
+          <div className="flex flex-col items-stretch gap-4 sm:flex-row sm:items-center sm:justify-between mb-6">
             <div>
               <h2 className="font-heading text-xl font-bold">
                 Ranked Items ({listData.items.length})
@@ -310,12 +310,12 @@ export default function ListDetailPage() {
               )}
             </div>
             {isOwner && (
-              <div className="flex flex-wrap gap-2 justify-end">
-                <button onClick={() => setShowImportItems(true)} className="btn-brutal bg-stone-200 text-stone-950 flex items-center gap-2">
+              <div className="flex flex-wrap gap-3 sm:justify-end">
+                <button onClick={() => setShowImportItems(true)} className="btn-brutal bg-stone-200 text-stone-950 flex flex-1 sm:flex-none items-center gap-2">
                   <Upload className="w-4 h-4" />
                   Import Items
                 </button>
-                <button onClick={() => setShowAddItem(true)} className="btn-brutal bg-orange-500 text-white flex items-center gap-2">
+                <button onClick={() => setShowAddItem(true)} className="btn-brutal bg-orange-500 text-white flex flex-1 sm:flex-none items-center gap-2">
                   <Plus className="w-4 h-4" />
                   Add Item
                 </button>
