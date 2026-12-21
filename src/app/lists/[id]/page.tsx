@@ -3,8 +3,9 @@
 import { useState, useEffect } from 'react';
 import { useParams } from 'next/navigation';
 import { useUser } from '@/context/UserContext';
-import { Calendar, Heart, MessageCircle, Eye, EyeOff, Plus } from 'lucide-react';
+import { Calendar, Heart, MessageCircle, Eye, EyeOff, Plus, Upload } from 'lucide-react';
 import AddItemForm from '@/components/AddItemForm';
+import ImportItemsForm from '@/components/ImportItemsForm';
 import DraggableListItem from '@/components/DraggableListItem';
 import Tag from '@/components/Tag';
 
@@ -47,6 +48,7 @@ export default function ListDetailPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [showAddItem, setShowAddItem] = useState(false);
+  const [showImportItems, setShowImportItems] = useState(false);
   const [dragOverIndex, setDragOverIndex] = useState<number | null>(null);
   const [dragStartIndex, setDragStartIndex] = useState<number | null>(null);
   const [isReordering, setIsReordering] = useState(false);
@@ -308,13 +310,16 @@ export default function ListDetailPage() {
               )}
             </div>
             {isOwner && (
-              <button 
-                onClick={() => setShowAddItem(true)}
-                className="btn-brutal bg-orange-500 text-white flex items-center gap-2"
-              >
-                <Plus className="w-4 h-4" />
-                Add Item
-              </button>
+              <div className="flex flex-wrap gap-2 justify-end">
+                <button onClick={() => setShowImportItems(true)} className="btn-brutal bg-stone-200 text-stone-950 flex items-center gap-2">
+                  <Upload className="w-4 h-4" />
+                  Import Items
+                </button>
+                <button onClick={() => setShowAddItem(true)} className="btn-brutal bg-orange-500 text-white flex items-center gap-2">
+                  <Plus className="w-4 h-4" />
+                  Add Item
+                </button>
+              </div>
             )}
           </div>
 
@@ -362,6 +367,13 @@ export default function ListDetailPage() {
             listId={listData.id}
             onClose={() => setShowAddItem(false)}
             onItemAdded={handleItemAdded}
+          />
+        )}
+        {showImportItems && isOwner && (
+          <ImportItemsForm
+            listId={listData.id}
+            onClose={() => setShowImportItems(false)}
+            onItemsImported={handleItemAdded}
           />
         )}
       </div>
